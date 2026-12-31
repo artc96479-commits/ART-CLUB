@@ -436,8 +436,8 @@ class Profile extends StatelessWidget{
       const SizedBox(height:16),
       Container(padding:const EdgeInsets.fromLTRB(10,15,10,13),decoration:BoxDecoration(color:const Color(0xFF14131F),borderRadius:BorderRadius.circular(23)),child:Column(children:[
         Row(children:[
-          Expanded(child:_ProfileAction(icon:Icons.workspace_premium_rounded,label:'VIP',color:gold,onTap:()=>notice(c,'VIP'))),
-          Expanded(child:_ProfileAction(icon:Icons.bar_chart_rounded,label:'المستوى',color:const Color(0xFF4BD59A),onTap:()=>notice(c,'المستوى'))),
+          Expanded(child:_ProfileAction(icon:Icons.workspace_premium_rounded,label:'VIP',color:gold,onTap:()=>Navigator.of(c).push(MaterialPageRoute(builder:(_)=>const Discover())))),
+          Expanded(child:_ProfileAction(icon:Icons.bar_chart_rounded,label:'المستوى',color:const Color(0xFF4BD59A),onTap:()=>Navigator.of(c).push(MaterialPageRoute(builder:(_)=>const Discover())))),
           Expanded(child:_ProfileAction(icon:Icons.shopping_bag_rounded,label:'المتجر',color:const Color(0xFFFF718A),onTap:()=>notice(c,'المتجر'))),
           Expanded(child:_ProfileAction(icon:Icons.backpack_rounded,label:'الحقيبة',color:const Color(0xFFAD7AFF),count:'3',onTap:()=>notice(c,'الحقيبة'))),
         ]),
@@ -446,7 +446,7 @@ class Profile extends StatelessWidget{
       ])),
       const SizedBox(height:15),
       Container(padding:const EdgeInsets.symmetric(horizontal:14),decoration:BoxDecoration(color:const Color(0xFF14131F),borderRadius:BorderRadius.circular(22)),child:Column(children:[
-        _ProfileMenu(icon:Icons.mic_rounded,label:'غرفتي',color:gold,onTap:()=>notice(c,'غرفتي')),
+        _ProfileMenu(icon:Icons.mic_rounded,label:'غرفتي',color:gold,onTap:()=>Navigator.of(c).push(MaterialPageRoute(builder:(_)=>const Rooms(initialFilter:'غرفي')))),
         _ProfileMenu(icon:Icons.person_rounded,label:'ملفي الشخصي',color:const Color(0xFFB58AFF),onTap:()=>notice(c,'ملفي الشخصي')),
         _ProfileMenu(icon:Icons.workspace_premium_rounded,label:'مزايا العملاء',color:const Color(0xFFFFC96B),onTap:()=>notice(c,'مزايا العملاء')),
         _ProfileMenu(icon:Icons.settings_rounded,label:'الإعدادات',color:const Color(0xFFB58AFF),onTap:()=>notice(c,'الإعدادات'),last:true),
