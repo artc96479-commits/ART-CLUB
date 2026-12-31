@@ -12,61 +12,45 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Extract Flutter project from uploaded archive
+      - uses: actions/checkout@v4
+      - name: Restore extracted APK assets
         shell: bash
         run: |
           set -euo pipefail
           archive="$(find . -maxdepth 1 -type f -name 'ART_CLUB_flutter_starter*.zip' -print -quit)"
           test -n "$archive"
-          mkdir -p /tmp/artclub-source
-          unzip -q "$archive" -d /tmp/artclub-source
-          test -f /tmp/artclub-source/ART_CLUB/pubspec.yaml
-          cp -a /tmp/artclub-source/ART_CLUB/. .
-          test -f lib/main.dart
-          test -f pubspec.yaml
-
-      - name: Set up Java 17
-        uses: actions/setup-java@v4
+          mkdir -p /tmp/artclub-archive
+          unzip -q "$archive" -d /tmp/artclub-archive
+          source_assets="/tmp/artclub-archive/ART_CLUB/assets/reference_assets/flutter_assets/assets"
+          test -d "$source_assets"
+          mkdir -p assets
+          cp -a "$source_assets/." assets/
+          test -f assets/auth/app-logo151.webp
+          test -f assets/rooms/covers/lantern.png
+          test -f assets/fonts/Cairo-slnt-wght.ttf
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
-
       - name: Generate Android platform
         run: flutter create --platforms=android --org com.artclub --project-name art_club .
-
-      - name: Set application display name
+      - name: Set app label
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          p = Path("android/app/src/main/AndroidManifest.xml")
-          s = p.read_text(encoding="utf-8")
-          s = s.replace('android:label="art_club"', 'android:label="ART CLUB"')
-          p.write_text(s, encoding="utf-8")
+          p=Path("android/app/src/main/AndroidManifest.xml")
+          s=p.read_text(encoding="utf-8").replace('android:label="art_club"','android:label="ART CLUB"')
+          p.write_text(s,encoding="utf-8")
           PY
-
-      - name: Resolve packages
-        run: flutter pub get
-
-      - name: Analyze Dart source
-        run: flutter analyze
-
-      - name: Run widget tests
-        run: flutter test
-
-      - name: Build release APK
-        run: flutter build apk --release
-
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
         with:
           name: ART-CLUB-release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
