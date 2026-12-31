@@ -81,7 +81,142 @@ class _RoomTool extends StatelessWidget{
  const _RoomTool({required this.icon,required this.label,required this.onTap});
  @override Widget build(BuildContext c)=>InkWell(onTap:onTap,borderRadius:BorderRadius.circular(12),child:Column(mainAxisSize:MainAxisSize.min,children:[Container(width:42,height:42,decoration:BoxDecoration(color:const Color(0xFF292238),borderRadius:BorderRadius.circular(13)),child:Icon(icon,color:gold,size:21)),const SizedBox(height:5),Text(label,style:const TextStyle(color:muted,fontSize:9))]));
 }
-class Discover extends StatelessWidget{const Discover({super.key});@override Widget build(BuildContext c)=>ListView(children:[const Top('اكتشف','رتبك وشاراتك وعالم المجتمع'),Padding(padding:const EdgeInsets.all(15),child:ClipRRect(borderRadius:BorderRadius.circular(18),child:Image.asset('assets/backgrounds/honor-royal-curtains-v1.png',height:160,fit:BoxFit.cover))),const Heading('شارات VIP','مستويات التميز'),GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:4,children:List.generate(12,(i)=>Image.asset('assets/identity/vip-badges157/vip-${i+1}.webp',fit:BoxFit.contain,errorBuilder:(_,__,___)=>const Icon(Icons.workspace_premium,color:gold)))),const Heading('مستويات الشرف','شارات التقدير'),GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:5,children:List.generate(5,(i)=>Image.asset('assets/identity/rank-badges171/honor-${i+1}.webp')))]);}
+class Discover extends StatefulWidget {
+  const Discover({super.key});
+  @override
+  State<Discover> createState() => _DiscoverState();
+}
+
+class _DiscoverState extends State<Discover> {
+  int selectedVip = 1;
+  final tiers = const [
+    ('VIP 1', 'برونزي', 'مزايا البداية', 'vip-1.webp'),
+    ('VIP 2', 'فضي', 'مزايا المجتمع', 'vip-2.webp'),
+    ('VIP 3', 'ذهبي', 'مزايا التميز', 'vip-3.webp'),
+    ('VIP 4', 'ملكي', 'مزايا النخبة', 'vip-4.webp'),
+  ];
+
+  @override
+  Widget build(BuildContext c) => ListView(
+    padding: const EdgeInsets.only(bottom: 24),
+    children: [
+      const Top('VIP والمستويات', 'رحلتك نحو التميز في ART CLUB'),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 15),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(22),
+          child: Stack(
+            children: [
+              Image.asset('assets/backgrounds/vip-royal-hall-v1.png', height: 185, width: double.infinity, fit: BoxFit.cover),
+              Container(height: 185, decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.centerRight, end: Alignment.centerLeft, colors: [bg.withValues(alpha: .18), bg.withValues(alpha: .88)]))),
+              const Positioned(right: 17, bottom: 18, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('ART CLUB ELITE', style: TextStyle(color: gold, fontSize: 10, letterSpacing: 1.4, fontWeight: FontWeight.bold)),
+                SizedBox(height: 7),
+                Text('ارتقِ بمستواك', style: TextStyle(fontSize: 23, fontWeight: FontWeight.w900)),
+                SizedBox(height: 4),
+                Text('اكتشف الشارات ومزايا كل مستوى', style: TextStyle(color: Colors.white70, fontSize: 10)),
+              ])),
+            ],
+          ),
+        ),
+      ),
+      const SizedBox(height: 19),
+      const Heading('مستواك الحالي', 'تقدم تجريبي لعرض شكل الواجهة'),
+      Container(
+        margin: const EdgeInsets.symmetric(horizontal: 15),
+        padding: const EdgeInsets.all(15),
+        decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF332044), Color(0xFF191421)]), borderRadius: BorderRadius.circular(18), border: Border.all(color: gold.withValues(alpha: .3))),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Image.asset('assets/identity/rank-badges171/honor-1.webp', width: 57, height: 57, fit: BoxFit.contain),
+            const SizedBox(width: 10),
+            const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('المستوى 05', style: TextStyle(color: gold, fontSize: 16, fontWeight: FontWeight.w900)),
+              SizedBox(height: 4),
+              Text('عضو مميز • رتبة الشرف', style: TextStyle(color: muted, fontSize: 10)),
+            ])),
+            const Text('05 / 20', style: TextStyle(color: gold, fontWeight: FontWeight.bold, fontSize: 12)),
+          ]),
+          const SizedBox(height: 14),
+          ClipRRect(borderRadius: BorderRadius.circular(20), child: const LinearProgressIndicator(value: .62, minHeight: 8, backgroundColor: Color(0xFF44364F), valueColor: AlwaysStoppedAnimation(gold))),
+          const SizedBox(height: 8),
+          const Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Text('620 نقطة', style: TextStyle(color: Colors.white70, fontSize: 10)),
+            Text('المتبقي للمستوى التالي: 380', style: TextStyle(color: muted, fontSize: 9)),
+          ]),
+        ]),
+      ),
+      const SizedBox(height: 20),
+      const Heading('عضويات VIP', 'اختر رتبة لمشاهدة بطاقتها'),
+      SizedBox(
+        height: 158,
+        child: ListView.separated(
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          scrollDirection: Axis.horizontal,
+          itemCount: tiers.length,
+          separatorBuilder: (_, __) => const SizedBox(width: 9),
+          itemBuilder: (context, i) {
+            final tier = tiers[i];
+            final active = selectedVip == i;
+            return InkWell(
+              onTap: () => setState(() => selectedVip = i),
+              borderRadius: BorderRadius.circular(16),
+              child: Container(
+                width: 125,
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(color: active ? const Color(0xFF332342) : panel, borderRadius: BorderRadius.circular(16), border: Border.all(color: active ? gold : Colors.white10, width: active ? 1.5 : 1)),
+                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Image.asset('assets/identity/vip-badges157/' + tier.$4, width: 68, height: 68, fit: BoxFit.contain),
+                  const SizedBox(height: 5),
+                  Text(tier.$1, style: const TextStyle(color: gold, fontWeight: FontWeight.w900, fontSize: 12)),
+                  Text(tier.$2, style: const TextStyle(fontSize: 10)),
+                  Text(tier.$3, style: const TextStyle(color: muted, fontSize: 8)),
+                ]),
+              ),
+            );
+          },
+        ),
+      ),
+      Container(
+        margin: const EdgeInsets.fromLTRB(15, 12, 15, 0),
+        padding: const EdgeInsets.all(13),
+        decoration: BoxDecoration(color: panel, borderRadius: BorderRadius.circular(15), border: Border.all(color: gold.withValues(alpha: .22))),
+        child: Row(children: [
+          const Icon(Icons.workspace_premium_rounded, color: gold, size: 24),
+          const SizedBox(width: 10),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('مزايا ' + tiers[selectedVip].$1 + ' • ' + tiers[selectedVip].$2, style: const TextStyle(color: gold, fontWeight: FontWeight.bold, fontSize: 12)),
+            const SizedBox(height: 4),
+            const Text('شارة خاصة • إطار ملف • مظهر مميز', style: TextStyle(color: muted, fontSize: 9)),
+          ])),
+          const Icon(Icons.chevron_left, color: muted),
+        ]),
+      ),
+      const SizedBox(height: 20),
+      const Heading('سلم المستويات', 'شارات التقدم والتقدير'),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        child: GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: 5,
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 5, crossAxisSpacing: 7, mainAxisSpacing: 8, childAspectRatio: .82),
+          itemBuilder: (_, i) => Container(
+            padding: const EdgeInsets.all(5),
+            decoration: BoxDecoration(color: panel, borderRadius: BorderRadius.circular(13), border: Border.all(color: i == 0 ? gold : Colors.white10)),
+            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+              Image.asset('assets/identity/rank-badges171/honor-' + (i + 1).toString() + '.webp', height: 48, fit: BoxFit.contain),
+              Text('رتبة ' + (i + 1).toString(), style: const TextStyle(color: muted, fontSize: 8)),
+            ]),
+          ),
+        ),
+      ),
+      const SizedBox(height: 17),
+      const Padding(padding: EdgeInsets.symmetric(horizontal: 17), child: Text('هذه شاشة معاينة تصميمية؛ المستويات والنقاط والمزايا المعروضة ليست مرتبطة بحساب حقيقي.', textAlign: TextAlign.center, style: TextStyle(color: muted, fontSize: 9))),
+    ],
+  );
+}
+
 class Messages extends StatelessWidget{
  const Messages({super.key});
  @override Widget build(BuildContext c)=>ListView(padding:const EdgeInsets.only(bottom:20),children:[
