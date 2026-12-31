@@ -14,4 +14,75 @@ class Rooms extends StatelessWidget{const Rooms({super.key});@override Widget bu
 class RoomRow extends StatelessWidget{final String title,path,sub;const RoomRow(this.title,this.path,this.sub,{super.key});@override Widget build(BuildContext c)=>Container(margin:const EdgeInsets.fromLTRB(15,4,15,7),padding:const EdgeInsets.all(9),decoration:BoxDecoration(color:panel,borderRadius:BorderRadius.circular(15)),child:Row(children:[ClipRRect(borderRadius:BorderRadius.circular(11),child:Image.asset(path,width:68,height:68,fit:BoxFit.cover)),const SizedBox(width:11),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontWeight:FontWeight.bold)),Text(sub,style:const TextStyle(color:muted,fontSize:10)),const Text('عرض الغرفة',style:TextStyle(color:gold,fontSize:10))])),const Icon(Icons.chevron_left,color:gold)]));}
 class Discover extends StatelessWidget{const Discover({super.key});@override Widget build(BuildContext c)=>ListView(children:[const Top('اكتشف','رتبك وشاراتك وعالم المجتمع'),Padding(padding:const EdgeInsets.all(15),child:ClipRRect(borderRadius:BorderRadius.circular(18),child:Image.asset('assets/backgrounds/honor-royal-curtains-v1.png',height:160,fit:BoxFit.cover))),const Heading('شارات VIP','مستويات التميز'),GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:4,children:List.generate(12,(i)=>Image.asset('assets/identity/vip-badges157/vip-${i+1}.webp',fit:BoxFit.contain,errorBuilder:(_,__,___)=>const Icon(Icons.workspace_premium,color:gold)))),const Heading('مستويات الشرف','شارات التقدير'),GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:5,children:List.generate(5,(i)=>Image.asset('assets/identity/rank-badges171/honor-${i+1}.webp')))]);}
 class Messages extends StatelessWidget{const Messages({super.key});@override Widget build(BuildContext c)=>ListView(children:[const Top('الرسائل','محادثات المجتمع'),const SizedBox(height:15),const RoomRow('رسائل النادي','assets/empty/social_empty.png','مساحة المحادثات'),const Padding(padding:EdgeInsets.all(20),child:Text('واجهة الرسائل قيد إعادة البناء. سجل المحادثات الأصلي غير موجود داخل ملف APK.',style:TextStyle(color:muted,fontSize:11)))]);}
-class Profile extends StatelessWidget{const Profile({super.key});@override Widget build(BuildContext c)=>ListView(children:[const Top('حسابي','ملفك داخل ART CLUB'),const SizedBox(height:20),Center(child:Column(children:[ClipRRect(borderRadius:BorderRadius.circular(55),child:Image.asset('assets/auth/default-male151.webp',width:95,height:95,fit:BoxFit.cover)),const SizedBox(height:10),const Text('عضو نادي الفن',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17)),const Text('ملف شخصي تجريبي',style:TextStyle(color:muted,fontSize:10))])),const SizedBox(height:20),for(final t in ['البيانات الشخصية','مستوى العضوية والشارات','الإعدادات واللغة','الخصوصية والأمان'])Container(margin:const EdgeInsets.fromLTRB(15,4,15,7),padding:const EdgeInsets.all(15),decoration:BoxDecoration(color:panel,borderRadius:BorderRadius.circular(14)),child:Text('✦   $t'))]);}
+class Profile extends StatelessWidget{
+  const Profile({super.key});
+  void notice(BuildContext c,String label)=>ScaffoldMessenger.of(c).showSnackBar(SnackBar(content:Text('$label • معاينة واجهة فقط'),behavior:SnackBarBehavior.floating,backgroundColor:const Color(0xFF302044)));
+  @override Widget build(BuildContext c)=>Container(
+    decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xFF170B29),bg,Color(0xFF08070D)])),
+    child:ListView(padding:const EdgeInsets.fromLTRB(16,14,16,28),children:[
+      Row(children:[
+        const Icon(Icons.arrow_back_ios_new_rounded,color:muted,size:18),
+        const Spacer(),
+        const Text('الملف الشخصي',style:TextStyle(fontSize:17,fontWeight:FontWeight.bold)),
+        const Spacer(),
+        IconButton(onPressed:()=>notice(c,'مشاركة الملف'),icon:const Icon(Icons.ios_share_rounded,color:muted,size:19)),
+      ]),
+      const SizedBox(height:16),
+      Row(crossAxisAlignment:CrossAxisAlignment.center,children:[
+        Container(padding:const EdgeInsets.all(3),decoration:BoxDecoration(shape:BoxShape.circle,border:Border.all(color:violet,width:2),boxShadow:[BoxShadow(color:violet.withValues(alpha:.35),blurRadius:16)]),child:ClipOval(child:Image.asset('assets/auth/default-male151.webp',width:91,height:91,fit:BoxFit.cover))),
+        const SizedBox(width:13),
+        Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+          Row(children:[const Text('كردي',style:TextStyle(fontSize:23,fontWeight:FontWeight.w900)),const SizedBox(width:8),Container(padding:const EdgeInsets.symmetric(horizontal:9,vertical:4),decoration:BoxDecoration(color:const Color(0xFF15345B),borderRadius:BorderRadius.circular(20),border:Border.all(color:const Color(0xFF4D8AD5))),child:const Text('♂ 119',style:TextStyle(color:Color(0xFF8CC7FF),fontSize:11,fontWeight:FontWeight.bold))),const SizedBox(width:6),const Text('🇪🇬',style:TextStyle(fontSize:16))]),
+          const SizedBox(height:9),
+          const Wrap(spacing:6,runSpacing:6,children:[
+            _ProfilePill(icon:Icons.stars_rounded,label:'25',color:Color(0xFF42B8F4)),
+            _ProfilePill(icon:Icons.local_fire_department_rounded,label:'1',color:Color(0xFFE66B72)),
+            _ProfilePill(icon:Icons.workspace_premium_rounded,label:'VIP 1',color:Color(0xFFB6A4D8)),
+          ]),
+        ])),
+      ]),
+      const SizedBox(height:24),
+      InkWell(onTap:()=>notice(c,'نسخ رقم العضوية'),borderRadius:BorderRadius.circular(13),child:Container(padding:const EdgeInsets.symmetric(horizontal:16,vertical:13),decoration:BoxDecoration(color:const Color(0xFF101B31),borderRadius:BorderRadius.circular(13),border:Border.all(color:const Color(0xFF4C82C4),width:1.4)),child:const Row(mainAxisSize:MainAxisSize.min,mainAxisAlignment:MainAxisAlignment.center,children:[Text('ID: 39000876',style:TextStyle(color:Color(0xFF9CCBFF),fontSize:16,fontWeight:FontWeight.w600)),SizedBox(width:15),Icon(Icons.copy_rounded,color:Color(0xFF9CCBFF),size:18)]))),
+      const SizedBox(height:24),
+      const Row(children:[
+        Expanded(child:_ProfileStat(value:'0',label:'أصدقاء')),
+        Expanded(child:_ProfileStat(value:'0',label:'الإعجابات')),
+        Expanded(child:_ProfileStat(value:'0',label:'يتابع')),
+        Expanded(child:_ProfileStat(value:'0',label:'متابعون')),
+      ]),
+      const SizedBox(height:23),
+      Row(children:[
+        Expanded(child:_WalletCard(title:'Diamonds',amount:'12240',icon:Icons.diamond_rounded,color:const Color(0xFF40245E),iconColor:const Color(0xFFC47AFF),onTap:()=>notice(c,'الألماس'))),
+        const SizedBox(width:9),
+        Expanded(child:_WalletCard(title:'zCoins',amount:'111390',icon:Icons.monetization_on_rounded,color:const Color(0xFF3A3018),iconColor:gold,onTap:()=>notice(c,'العملات'))),
+      ]),
+      const SizedBox(height:14),
+      InkWell(onTap:()=>notice(c,'الانضمام إلى وكالة'),borderRadius:BorderRadius.circular(17),child:Container(height:68,padding:const EdgeInsets.symmetric(horizontal:17),decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFF172D5A),Color(0xFF111B3B)]),borderRadius:BorderRadius.circular(17),border:Border.all(color:const Color(0xFF354A83))),child:const Row(children:[Icon(Icons.groups_2_rounded,color:gold,size:27),SizedBox(width:10),Expanded(child:Text('انضم إلى وكالة',textAlign:TextAlign.center,style:TextStyle(fontSize:17,fontWeight:FontWeight.bold))),Icon(Icons.chevron_left,color:muted)]))),
+      const SizedBox(height:16),
+      Container(padding:const EdgeInsets.fromLTRB(10,15,10,13),decoration:BoxDecoration(color:const Color(0xFF14131F),borderRadius:BorderRadius.circular(23)),child:Column(children:[
+        Row(children:[
+          Expanded(child:_ProfileAction(icon:Icons.workspace_premium_rounded,label:'VIP',color:gold,onTap:()=>notice(c,'VIP'))),
+          Expanded(child:_ProfileAction(icon:Icons.bar_chart_rounded,label:'المستوى',color:const Color(0xFF4BD59A),onTap:()=>notice(c,'المستوى'))),
+          Expanded(child:_ProfileAction(icon:Icons.shopping_bag_rounded,label:'المتجر',color:const Color(0xFFFF718A),onTap:()=>notice(c,'المتجر'))),
+          Expanded(child:_ProfileAction(icon:Icons.backpack_rounded,label:'الحقيبة',color:const Color(0xFFAD7AFF),count:'3',onTap:()=>notice(c,'الحقيبة'))),
+        ]),
+        const SizedBox(height:18),
+        Align(alignment:Alignment.centerRight,child:_ProfileAction(icon:Icons.favorite_rounded,label:'العلاقات',color:const Color(0xFFFF6E9D),onTap:()=>notice(c,'العلاقات'))),
+      ])),
+      const SizedBox(height:15),
+      Container(padding:const EdgeInsets.symmetric(horizontal:14),decoration:BoxDecoration(color:const Color(0xFF14131F),borderRadius:BorderRadius.circular(22)),child:Column(children:[
+        _ProfileMenu(icon:Icons.mic_rounded,label:'غرفتي',color:gold,onTap:()=>notice(c,'غرفتي')),
+        _ProfileMenu(icon:Icons.person_rounded,label:'ملفي الشخصي',color:const Color(0xFFB58AFF),onTap:()=>notice(c,'ملفي الشخصي')),
+        _ProfileMenu(icon:Icons.workspace_premium_rounded,label:'مزايا العملاء',color:const Color(0xFFFFC96B),onTap:()=>notice(c,'مزايا العملاء')),
+        _ProfileMenu(icon:Icons.settings_rounded,label:'الإعدادات',color:const Color(0xFFB58AFF),onTap:()=>notice(c,'الإعدادات'),last:true),
+      ])),
+      const SizedBox(height:18),
+      const Center(child:Text('ART CLUB • PROFILE PREVIEW',style:TextStyle(color:muted,fontSize:9,letterSpacing:1.1))),
+    ]),
+  );
+}
+class _ProfilePill extends StatelessWidget{final IconData icon;final String label;final Color color;const _ProfilePill({required this.icon,required this.label,required this.color});@override Widget build(BuildContext c)=>Container(padding:const EdgeInsets.symmetric(horizontal:10,vertical:4),decoration:BoxDecoration(gradient:LinearGradient(colors:[color,color.withValues(alpha:.65)]),borderRadius:BorderRadius.circular(18)),child:Row(mainAxisSize:MainAxisSize.min,children:[Icon(icon,size:12,color:Colors.white),const SizedBox(width:4),Text(label,style:const TextStyle(color:Colors.white,fontSize:10,fontWeight:FontWeight.bold))]));}
+class _ProfileStat extends StatelessWidget{final String value,label;const _ProfileStat({required this.value,required this.label});@override Widget build(BuildContext c)=>Column(children:[Text(value,style:const TextStyle(fontSize:20,fontWeight:FontWeight.bold)),const SizedBox(height:3),Text(label,style:const TextStyle(color:muted,fontSize:12))]);}
+class _WalletCard extends StatelessWidget{final String title,amount;final IconData icon;final Color color,iconColor;final VoidCallback onTap;const _WalletCard({required this.title,required this.amount,required this.icon,required this.color,required this.iconColor,required this.onTap});@override Widget build(BuildContext c)=>InkWell(onTap:onTap,borderRadius:BorderRadius.circular(18),child:Container(height:82,padding:const EdgeInsets.symmetric(horizontal:12),decoration:BoxDecoration(gradient:LinearGradient(colors:[color.withValues(alpha:.92),color.withValues(alpha:.55)]),borderRadius:BorderRadius.circular(18),border:Border.all(color:iconColor.withValues(alpha:.24))),child:Row(children:[Icon(icon,color:iconColor,size:27),const SizedBox(width:8),Expanded(child:Column(mainAxisAlignment:MainAxisAlignment.center,crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontSize:12)),Text(amount,style:const TextStyle(fontSize:17,color:Colors.white70,fontWeight:FontWeight.w600))]))])));}}
+class _ProfileAction extends StatelessWidget{final IconData icon;final String label;final Color color;final String? count;final VoidCallback onTap;const _ProfileAction({required this.icon,required this.label,required this.color,required this.onTap,this.count});@override Widget build(BuildContext c)=>InkWell(onTap:onTap,borderRadius:BorderRadius.circular(15),child:Column(children:[Stack(clipBehavior:Clip.none,children:[Container(width:62,height:62,decoration:BoxDecoration(color:const Color(0xFF242231),borderRadius:BorderRadius.circular(19)),child:Icon(icon,color:color,size:29)),if(count!=null)Positioned(top:-7,right:-4,child:Container(padding:const EdgeInsets.all(5),decoration:const BoxDecoration(color:Color(0xFFE8485C),shape:BoxShape.circle),child:Text(count!,style:const TextStyle(fontSize:10,fontWeight:FontWeight.bold))))]),const SizedBox(height:7),Text(label,style:const TextStyle(color:Colors.white70,fontSize:12))]));}
+class _ProfileMenu extends StatelessWidget{final IconData icon;final String label;final Color color;final VoidCallback onTap;final bool last;const _ProfileMenu({required this.icon,required this.label,required this.color,required this.onTap,this.last=false});@override Widget build(BuildContext c)=>InkWell(onTap:onTap,child:Container(height:70,decoration:BoxDecoration(border:Border(bottom:last?BorderSide.none:const BorderSide(color:Color(0xFF282532),width:.8))),child:Row(children:[Icon(Icons.chevron_left,color:muted,size:21),const Spacer(),Text(label,style:const TextStyle(fontSize:16)),const SizedBox(width:13),Container(width:42,height:42,decoration:BoxDecoration(color:const Color(0xFF252033),borderRadius:BorderRadius.circular(14)),child:Icon(icon,color:color,size:22))])));}
