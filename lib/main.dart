@@ -32,13 +32,36 @@ class RoomPreview extends StatelessWidget{
    Expanded(child:Padding(padding:const EdgeInsets.symmetric(horizontal:17),child:GridView.count(crossAxisCount:4,mainAxisSpacing:16,crossAxisSpacing:10,childAspectRatio:.76,children:List.generate(8,(i)=>_RoomSeat(index:i,occupied:i==0||i==2||i==5))))),
    Container(margin:const EdgeInsets.fromLTRB(14,5,14,12),padding:const EdgeInsets.symmetric(vertical:13,horizontal:10),decoration:BoxDecoration(color:const Color(0xF0181421),borderRadius:BorderRadius.circular(20),border:Border.all(color:violet.withValues(alpha:.35))),child:Row(mainAxisAlignment:MainAxisAlignment.spaceAround,children:[
     _RoomTool(icon:Icons.mic_off_rounded,label:'المايك',onTap:()=>notice(c,'المايك')),
-    _RoomTool(icon:Icons.card_giftcard_rounded,label:'الهدايا',onTap:()=>notice(c,'الهدايا')),
+    _RoomTool(icon:Icons.card_giftcard_rounded,label:'الهدايا',onTap:()=>Navigator.of(c).push(MaterialPageRoute(builder:(_)=>const GiftGallery()))),
     _RoomTool(icon:Icons.emoji_events_rounded,label:'الترتيب',onTap:()=>notice(c,'الترتيب')),
     _RoomTool(icon:Icons.chat_bubble_outline_rounded,label:'الدردشة',onTap:()=>notice(c,'الدردشة')),
     _RoomTool(icon:Icons.settings_rounded,label:'إعدادات',onTap:()=>notice(c,'الإعدادات')),
    ])),
   ])),
  ])));
+}
+class GiftGallery extends StatefulWidget{
+ const GiftGallery({super.key});
+ @override State<GiftGallery> createState()=>_GiftGalleryState();
+}
+class _GiftGalleryState extends State<GiftGallery>{
+ int category=0,selected=-1;
+ final categories=const ['الكل','ورود','مميزة','ملكية'];
+ final gifts=const [
+  {'name':'وردة','price':'100','emoji':'🌹','kind':0},{'name':'قلب','price':'250','emoji':'💖','kind':0},{'name':'بالون','price':'500','emoji':'🎈','kind':0},{'name':'هدية','price':'800','emoji':'🎁','kind':0},
+  {'name':'تاج','price':'1200','emoji':'👑','kind':1},{'name':'نجمة','price':'1800','emoji':'🌟','kind':1},{'name':'جوهرة','price':'2500','emoji':'💎','kind':1},{'name':'فراشة','price':'3200','emoji':'🦋','kind':1},
+  {'name':'قلعة','price':'5000','emoji':'🏰','kind':2},{'name':'سيارة فاخرة','price':'7500','emoji':'🏎️','kind':2},{'name':'يخت ملكي','price':'12000','emoji':'🛥️','kind':2},{'name':'تنين ذهبي','price':'20000','emoji':'🐉','kind':2},
+ ];
+ @override Widget build(BuildContext c){
+  final visible=gifts.where((g)=>category==0||(category==1&&g['kind']==0)||(category==2&&g['kind']==1)||(category==3&&g['kind']==2)).toList();
+  return Directionality(textDirection:TextDirection.rtl,child:Scaffold(backgroundColor:bg,appBar:AppBar(backgroundColor:bg,foregroundColor:Colors.white,title:const Text('معرض الهدايا',style:TextStyle(color:gold,fontWeight:FontWeight.bold)),centerTitle:true),body:Column(children:[
+   Container(margin:const EdgeInsets.fromLTRB(15,5,15,15),padding:const EdgeInsets.all(15),decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFF35204D),Color(0xFF171321)]),borderRadius:BorderRadius.circular(18),border:Border.all(color:gold.withValues(alpha:.35))),child:Row(children:[const Icon(Icons.account_balance_wallet_rounded,color:gold,size:27),const SizedBox(width:10),const Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('رصيد العملات',style:TextStyle(color:muted,fontSize:11)),Text('111,390',style:TextStyle(color:Colors.white,fontSize:20,fontWeight:FontWeight.w900))])),Container(padding:const EdgeInsets.symmetric(horizontal:12,vertical:8),decoration:BoxDecoration(color:gold.withValues(alpha:.13),borderRadius:BorderRadius.circular(12)),child:const Text('zCoins',style:TextStyle(color:gold,fontWeight:FontWeight.bold)))])),
+   SizedBox(height:43,child:ListView.separated(scrollDirection:Axis.horizontal,padding:const EdgeInsets.symmetric(horizontal:14),itemCount:categories.length,separatorBuilder:(_,__)=>const SizedBox(width:8),itemBuilder:(c,i)=>ChoiceChip(label:Text(categories[i]),selected:category==i,selectedColor:violet.withValues(alpha:.55),backgroundColor:panel,labelStyle:TextStyle(color:category==i?Colors.white:muted,fontSize:11),side:BorderSide(color:category==i?gold.withValues(alpha:.65):Colors.white10),onSelected:(_)=>setState(()=>category=i)))),
+   const SizedBox(height:12),
+   Expanded(child:GridView.builder(padding:const EdgeInsets.fromLTRB(14,2,14,16),itemCount:visible.length,gridDelegate:const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount:3,mainAxisSpacing:10,crossAxisSpacing:10,childAspectRatio:.78),itemBuilder:(c,i){final g=visible[i];final active=selected==gifts.indexOf(g);return InkWell(onTap:()=>setState(()=>selected=gifts.indexOf(g)),borderRadius:BorderRadius.circular(16),child:Container(padding:const EdgeInsets.all(9),decoration:BoxDecoration(color:active?const Color(0xFF30213F):panel,borderRadius:BorderRadius.circular(16),border:Border.all(color:active?gold:Colors.white10,width:active?1.5:1)),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[Text(g['emoji'] as String,style:const TextStyle(fontSize:39)),const SizedBox(height:8),Text(g['name'] as String,style:const TextStyle(fontSize:11,fontWeight:FontWeight.bold),maxLines:1,overflow:TextOverflow.ellipsis),const SizedBox(height:6),Row(mainAxisAlignment:MainAxisAlignment.center,children:[const Icon(Icons.monetization_on_rounded,color:gold,size:14),const SizedBox(width:4),Text(g['price'] as String,style:const TextStyle(color:gold,fontSize:10,fontWeight:FontWeight.bold))])]))); })),
+   Container(padding:const EdgeInsets.fromLTRB(16,10,16,16),decoration:const BoxDecoration(color:Color(0xFF12101A),border:Border(top:BorderSide(color:Color(0xFF30263C)))),child:Row(children:[Expanded(child:Text(selected<0?'اختر هدية لعرض تفاصيلها':'تم اختيار ${gifts[selected]['name']} • ${gifts[selected]['price']} zCoins',style:const TextStyle(color:muted,fontSize:11))),const SizedBox(width:10),FilledButton.icon(onPressed:selected<0?null:()=>ScaffoldMessenger.of(c).showSnackBar(const SnackBar(content:Text('هذه معاينة تصميم فقط — لم يتم إرسال أو شراء أي هدية'),behavior:SnackBarBehavior.floating)),style:FilledButton.styleFrom(backgroundColor:violet,foregroundColor:Colors.white),icon:const Icon(Icons.card_giftcard_rounded,size:17),label:const Text('إهداء تجريبي'))])),
+  ])));
+ }
 }
 class _RoomSeat extends StatelessWidget{
  final int index;final bool occupied;
