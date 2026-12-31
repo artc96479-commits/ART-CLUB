@@ -8,7 +8,7 @@ class _ShellState extends State<Shell>{int tab=0;final pages=const [Home(),Rooms
 class Top extends StatelessWidget{final String title,sub;const Top(this.title,this.sub,{super.key});@override Widget build(BuildContext c)=>Padding(padding:const EdgeInsets.fromLTRB(17,12,17,16),child:Row(children:[ClipRRect(borderRadius:BorderRadius.circular(12),child:Image.asset('assets/auth/app-logo151.webp',width:44,height:44,fit:BoxFit.cover)),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(color:gold,fontWeight:FontWeight.w900,fontSize:18)),Text(sub,style:const TextStyle(color:muted,fontSize:10))])),IconButton(tooltip:'البحث',onPressed:()=>Navigator.of(c).push(MaterialPageRoute(builder:(_)=>const SearchPage())),icon:const Icon(Icons.search,color:gold)),IconButton(tooltip:'الإشعارات',onPressed:()=>Navigator.of(c).push(MaterialPageRoute(builder:(_)=>const NotificationsPage())),icon:const Icon(Icons.notifications_none,color:muted))]));}
 class Home extends StatelessWidget {
   const Home({super.key});
-  void openRooms(BuildContext c) => Navigator.of(c).push(MaterialPageRoute(builder: (_) => const Rooms()));
+  void openRooms(BuildContext c, {String? category}) => Navigator.of(c).push(MaterialPageRoute(builder: (_) => Rooms(initialFilter: category)));
   void openRoom(BuildContext c, String title, String path, String subtitle) =>
       Navigator.of(c).push(MaterialPageRoute(builder: (_) => RoomPreview(title: title, path: path, subtitle: subtitle)));
   void openDiscover(BuildContext c) => Navigator.of(c).push(MaterialPageRoute(builder: (_) => const Discover()));
@@ -42,7 +42,7 @@ class Home extends StatelessWidget {
     const Heading('التصنيفات', 'اختر المساحة المناسبة لك'),
     Padding(padding: const EdgeInsets.symmetric(horizontal: 15), child: Wrap(spacing: 8, runSpacing: 8, children: [
       for (final category in ['الكل', 'دردشة', 'موسيقى', 'تعارف', 'ألعاب'])
-        ActionChip(label: Text(category), onPressed: () => openRooms(c), backgroundColor: panel, labelStyle: const TextStyle(color: gold), side: BorderSide(color: violet.withValues(alpha: .35))),
+        ActionChip(label: Text(category), onPressed: () => openRooms(c, category: category == 'ألعاب' ? 'الكل' : category), backgroundColor: panel, labelStyle: const TextStyle(color: gold), side: BorderSide(color: violet.withValues(alpha: .35))),
     ])),
     const SizedBox(height: 18),
     Padding(padding: const EdgeInsets.symmetric(horizontal: 17), child: Row(children: [
