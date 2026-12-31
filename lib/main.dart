@@ -6,7 +6,76 @@ class ArtClub extends StatelessWidget{const ArtClub({super.key});@override Widge
 class Shell extends StatefulWidget{const Shell({super.key});@override State<Shell> createState()=>_ShellState();}
 class _ShellState extends State<Shell>{int tab=0;final pages=const [Home(),Rooms(),Discover(),Messages(),Profile()];final names=['الرئيسية','الغرف','اكتشف','الرسائل','حسابي'];final icons=[Icons.home_rounded,Icons.forum_rounded,Icons.explore_rounded,Icons.chat_rounded,Icons.person_rounded];@override Widget build(BuildContext c)=>Directionality(textDirection:TextDirection.rtl,child:Scaffold(body:SafeArea(child:IndexedStack(index:tab,children:pages)),bottomNavigationBar:NavigationBar(height:68,backgroundColor:const Color(0xFF100D17),indicatorColor:violet.withValues(alpha: .25),selectedIndex:tab,onDestinationSelected:(v)=>setState(()=>tab=v),destinations:List.generate(5,(i)=>NavigationDestination(icon:Icon(icons[i]),label:names[i])))));}
 class Top extends StatelessWidget{final String title,sub;const Top(this.title,this.sub,{super.key});@override Widget build(BuildContext c)=>Padding(padding:const EdgeInsets.fromLTRB(17,12,17,16),child:Row(children:[ClipRRect(borderRadius:BorderRadius.circular(12),child:Image.asset('assets/auth/app-logo151.webp',width:44,height:44,fit:BoxFit.cover)),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(color:gold,fontWeight:FontWeight.w900,fontSize:18)),Text(sub,style:const TextStyle(color:muted,fontSize:10))])),IconButton(tooltip:'البحث',onPressed:()=>Navigator.of(c).push(MaterialPageRoute(builder:(_)=>const SearchPage())),icon:const Icon(Icons.search,color:gold)),IconButton(tooltip:'الإشعارات',onPressed:()=>Navigator.of(c).push(MaterialPageRoute(builder:(_)=>const NotificationsPage())),icon:const Icon(Icons.notifications_none,color:muted))]));}
-class Home extends StatelessWidget{const Home({super.key});@override Widget build(BuildContext c)=>ListView(children:[const Top('ART CLUB','مجتمعك • غرفك • أصدقاؤك'),Padding(padding:const EdgeInsets.symmetric(horizontal:15),child:ClipRRect(borderRadius:BorderRadius.circular(22),child:Stack(children:[Image.asset('assets/backgrounds/vip-royal-hall-v1.png',height:190,width:double.infinity,fit:BoxFit.cover),Container(height:190,decoration:BoxDecoration(gradient:LinearGradient(colors:[bg.withValues(alpha: .9),bg.withValues(alpha: .28),Colors.transparent]))),const Positioned(right:18,top:35,child:SizedBox(width:220,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('أهلاً بك في عالمك',style:TextStyle(color:gold,fontSize:12)),SizedBox(height:8),Text('مساحتك.. صوتك.. مجتمعك',style:TextStyle(fontSize:21,fontWeight:FontWeight.w900)),SizedBox(height:8),Text('اكتشف الغرف وتواصل مع مجتمع نادي الفن',style:TextStyle(color:Colors.white70,fontSize:10))])))]))),const SizedBox(height:22),const Heading('الغرف المميزة','شاهد ما يحدث الآن'),SizedBox(height:158,child:ListView(scrollDirection:Axis.horizontal,padding:const EdgeInsets.symmetric(horizontal:14),children:const [Cover('ليلة عربية','assets/rooms/covers/lantern.png','مميزة'),Cover('جلسة قهوة','assets/rooms/covers/coffee.png','اجتماعية'),Cover('منصة الموسيقى','assets/rooms/covers/mic_stage.png','موسيقى'),Cover('عالم الياقوت','assets/rooms/covers/sapphire.png','VIP')])),const SizedBox(height:18),const Heading('التصنيفات','اختر المساحة المناسبة لك'),const Padding(padding:EdgeInsets.symmetric(horizontal:15),child:Wrap(spacing:8,runSpacing:8,children:[Chip(label:Text('الكل')),Chip(label:Text('دردشة')),Chip(label:Text('موسيقى')),Chip(label:Text('تعارف')),Chip(label:Text('ألعاب'))])),const SizedBox(height:18),const Heading('لوحة الشرف','شارات التميز'),const Padding(padding:EdgeInsets.symmetric(horizontal:16),child:Row(children:[Expanded(child:BadgeTile('assets/identity/rank-badges171/vip-1.webp','VIP')),SizedBox(width:8),Expanded(child:BadgeTile('assets/identity/rank-badges171/honor-1.webp','الشرف')),SizedBox(width:8),Expanded(child:BadgeTile('assets/rooms/ranking/room-top1-v1.webp','الأعلى'))])),const SizedBox(height:25),const Center(child:Text('ART CLUB • VOICE COMMUNITY',style:TextStyle(color:muted,fontSize:9,letterSpacing:1.2))),const SizedBox(height:15)]);}
+class Home extends StatelessWidget {
+  const Home({super.key});
+  void openRooms(BuildContext c) => Navigator.of(c).push(MaterialPageRoute(builder: (_) => const Rooms()));
+  void openRoom(BuildContext c, String title, String path, String subtitle) =>
+      Navigator.of(c).push(MaterialPageRoute(builder: (_) => RoomPreview(title: title, path: path, subtitle: subtitle)));
+  void openDiscover(BuildContext c) => Navigator.of(c).push(MaterialPageRoute(builder: (_) => const Discover()));
+  @override
+  Widget build(BuildContext c) => ListView(children: [
+    const Top('ART CLUB', 'مجتمعك • غرفك • أصدقاؤك'),
+    Padding(padding: const EdgeInsets.symmetric(horizontal: 15), child: ClipRRect(
+      borderRadius: BorderRadius.circular(22),
+      child: Stack(children: [
+        Image.asset('assets/backgrounds/vip-royal-hall-v1.png', height: 190, width: double.infinity, fit: BoxFit.cover),
+        Container(height: 190, decoration: BoxDecoration(gradient: LinearGradient(colors: [bg.withValues(alpha: .9), bg.withValues(alpha: .28), Colors.transparent]))),
+        const Positioned(right: 18, top: 35, child: SizedBox(width: 220, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('أهلاً بك في عالمك', style: TextStyle(color: gold, fontSize: 12)),
+          SizedBox(height: 8), Text('مساحتك.. صوتك.. مجتمعك', style: TextStyle(fontSize: 21, fontWeight: FontWeight.w900)),
+          SizedBox(height: 8), Text('اكتشف الغرف وتواصل مع مجتمع نادي الفن', style: TextStyle(color: Colors.white70, fontSize: 10)),
+        ]))),
+      ]),
+    )),
+    const SizedBox(height: 22),
+    Padding(padding: const EdgeInsets.symmetric(horizontal: 17), child: Row(children: [
+      const Expanded(child: Heading('الغرف المميزة', 'شاهد ما يحدث الآن')),
+      TextButton(onPressed: () => openRooms(c), child: const Text('عرض الكل', style: TextStyle(color: gold, fontSize: 10))),
+    ])),
+    SizedBox(height: 158, child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 14), children: [
+      _HomeCover(title: 'ليلة عربية', path: 'assets/rooms/covers/lantern.png', tag: 'مميزة', onTap: () => openRoom(c, 'ليلة عربية', 'assets/rooms/covers/lantern.png', 'دردشة عامة • أجواء عربية')),
+      _HomeCover(title: 'جلسة قهوة', path: 'assets/rooms/covers/coffee.png', tag: 'اجتماعية', onTap: () => openRoom(c, 'جلسة قهوة', 'assets/rooms/covers/coffee.png', 'تعارف وحديث')),
+      _HomeCover(title: 'منصة الموسيقى', path: 'assets/rooms/covers/mic_stage.png', tag: 'موسيقى', onTap: () => openRoom(c, 'منصة الموسيقى', 'assets/rooms/covers/mic_stage.png', 'موسيقى وفنون')),
+      _HomeCover(title: 'عالم الياقوت', path: 'assets/rooms/covers/sapphire.png', tag: 'VIP', onTap: () => openRoom(c, 'عالم الياقوت', 'assets/rooms/covers/sapphire.png', 'غرفة مميزة')),
+    ])),
+    const SizedBox(height: 18),
+    const Heading('التصنيفات', 'اختر المساحة المناسبة لك'),
+    Padding(padding: const EdgeInsets.symmetric(horizontal: 15), child: Wrap(spacing: 8, runSpacing: 8, children: [
+      for (final category in ['الكل', 'دردشة', 'موسيقى', 'تعارف', 'ألعاب'])
+        ActionChip(label: Text(category), onPressed: () => openRooms(c), backgroundColor: panel, labelStyle: const TextStyle(color: gold), side: BorderSide(color: violet.withValues(alpha: .35))),
+    ])),
+    const SizedBox(height: 18),
+    Padding(padding: const EdgeInsets.symmetric(horizontal: 17), child: Row(children: [
+      const Expanded(child: Heading('لوحة الشرف', 'شارات التميز')),
+      TextButton(onPressed: () => openDiscover(c), child: const Text('عرض الكل', style: TextStyle(color: gold, fontSize: 10))),
+    ])),
+    Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: Row(children: [
+      Expanded(child: InkWell(onTap: () => openDiscover(c), child: const BadgeTile('assets/identity/rank-badges171/vip-1.webp', 'VIP'))),
+      const SizedBox(width: 8),
+      Expanded(child: InkWell(onTap: () => openDiscover(c), child: const BadgeTile('assets/identity/rank-badges171/honor-1.webp', 'الشرف'))),
+      const SizedBox(width: 8),
+      Expanded(child: InkWell(onTap: () => openDiscover(c), child: const BadgeTile('assets/rooms/ranking/room-top1-v1.webp', 'الأعلى'))),
+    ])),
+    const SizedBox(height: 25),
+    const Center(child: Text('ART CLUB • VOICE COMMUNITY', style: TextStyle(color: muted, fontSize: 9, letterSpacing: 1.2))),
+    const SizedBox(height: 15),
+  ]);
+}
+class _HomeCover extends StatelessWidget {
+  final String title, path, tag;
+  final VoidCallback onTap;
+  const _HomeCover({required this.title, required this.path, required this.tag, required this.onTap});
+  @override
+  Widget build(BuildContext c) => InkWell(onTap: onTap, borderRadius: BorderRadius.circular(16), child: Container(
+    width: 140, margin: const EdgeInsets.only(left: 10),
+    child: ClipRRect(borderRadius: BorderRadius.circular(16), child: Stack(fit: StackFit.expand, children: [
+      Image.asset(path, fit: BoxFit.cover),
+      const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.transparent, Color(0xE9000000)]))),
+      Positioned(right: 8, top: 8, child: Text(tag, style: const TextStyle(color: gold, fontSize: 9))),
+      Positioned(right: 9, bottom: 9, child: Text(title, style: const TextStyle(fontWeight: FontWeight.bold))),
+    ])),
+  ));
+}
 class Heading extends StatelessWidget{final String a,b;const Heading(this.a,this.b,{super.key});@override Widget build(BuildContext c)=>Padding(padding:const EdgeInsets.fromLTRB(17,0,17,11),child:Row(children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(a,style:const TextStyle(fontWeight:FontWeight.bold,fontSize:16)),Text(b,style:const TextStyle(color:muted,fontSize:10))])),const Text('عرض الكل',style:TextStyle(color:gold,fontSize:10))]));}
 class Cover extends StatelessWidget{final String title,path,tag;const Cover(this.title,this.path,this.tag,{super.key});@override Widget build(BuildContext c)=>Container(width:140,margin:const EdgeInsets.only(left:10),child:ClipRRect(borderRadius:BorderRadius.circular(16),child:Stack(fit:StackFit.expand,children:[Image.asset(path,fit:BoxFit.cover),const DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Colors.transparent,Color(0xE9000000)]))),Positioned(right:8,top:8,child:Text(tag,style:const TextStyle(color:gold,fontSize:9))),Positioned(right:9,bottom:9,child:Text(title,style:const TextStyle(fontWeight:FontWeight.bold)))])));}
 class BadgeTile extends StatelessWidget{final String path,label;const BadgeTile(this.path,this.label,{super.key});@override Widget build(BuildContext c)=>Container(height:95,decoration:BoxDecoration(color:panel,borderRadius:BorderRadius.circular(14),border:Border.all(color:gold.withValues(alpha: .2))),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[Image.asset(path,height:55,width:55,fit:BoxFit.contain),Text(label,style:const TextStyle(color:gold,fontSize:10))]));}
