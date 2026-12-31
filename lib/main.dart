@@ -10,7 +10,72 @@ class Home extends StatelessWidget{const Home({super.key});@override Widget buil
 class Heading extends StatelessWidget{final String a,b;const Heading(this.a,this.b,{super.key});@override Widget build(BuildContext c)=>Padding(padding:const EdgeInsets.fromLTRB(17,0,17,11),child:Row(children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(a,style:const TextStyle(fontWeight:FontWeight.bold,fontSize:16)),Text(b,style:const TextStyle(color:muted,fontSize:10))])),const Text('عرض الكل',style:TextStyle(color:gold,fontSize:10))]));}
 class Cover extends StatelessWidget{final String title,path,tag;const Cover(this.title,this.path,this.tag,{super.key});@override Widget build(BuildContext c)=>Container(width:140,margin:const EdgeInsets.only(left:10),child:ClipRRect(borderRadius:BorderRadius.circular(16),child:Stack(fit:StackFit.expand,children:[Image.asset(path,fit:BoxFit.cover),const DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Colors.transparent,Color(0xE9000000)]))),Positioned(right:8,top:8,child:Text(tag,style:const TextStyle(color:gold,fontSize:9))),Positioned(right:9,bottom:9,child:Text(title,style:const TextStyle(fontWeight:FontWeight.bold)))])));}
 class BadgeTile extends StatelessWidget{final String path,label;const BadgeTile(this.path,this.label,{super.key});@override Widget build(BuildContext c)=>Container(height:95,decoration:BoxDecoration(color:panel,borderRadius:BorderRadius.circular(14),border:Border.all(color:gold.withValues(alpha: .2))),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[Image.asset(path,height:55,width:55,fit:BoxFit.contain),Text(label,style:const TextStyle(color:gold,fontSize:10))]));}
-class Rooms extends StatelessWidget{const Rooms({super.key});@override Widget build(BuildContext c)=>ListView(children:[const Top('الغرف الصوتية','مساحات المجتمع والتواصل'),const RoomRow('ليلة عربية','assets/rooms/covers/lantern.png','دردشة عامة • أجواء عربية'),const RoomRow('جلسة قهوة','assets/rooms/covers/coffee.png','تعارف وحديث'),const RoomRow('منصة الموسيقى','assets/rooms/covers/mic_stage.png','موسيقى وفنون'),const RoomRow('عالم الياقوت','assets/rooms/covers/sapphire.png','غرفة مميزة'),const Padding(padding:EdgeInsets.all(18),child:Text('الواجهات مستعادة بصرياً. تشغيل الصوت والانضمام المباشر يحتاجان إعادة ربط خدمة الخادم.',style:TextStyle(color:muted,fontSize:11)))]);}
+class Rooms extends StatefulWidget {
+  const Rooms({super.key});
+  @override
+  State<Rooms> createState() => _RoomsState();
+}
+
+class _RoomsState extends State<Rooms> {
+  int filter = 0;
+  final filters = const ['الكل', 'دردشة', 'تعارف', 'موسيقى', 'غرفي'];
+  final rooms = const [
+    ('ليلة عربية', 'assets/rooms/covers/lantern.png', 'دردشة عامة • أجواء عربية', 'دردشة', true),
+    ('جلسة قهوة', 'assets/rooms/covers/coffee.png', 'تعارف وحديث', 'تعارف', true),
+    ('منصة الموسيقى', 'assets/rooms/covers/mic_stage.png', 'موسيقى وفنون', 'موسيقى', false),
+    ('عالم الياقوت', 'assets/rooms/covers/sapphire.png', 'غرفة مميزة', 'دردشة', true),
+  ];
+
+  @override
+  Widget build(BuildContext c) {
+    final visible = rooms.where((r) => filter == 0 || (filter == 4 ? r.$5 : r.$4 == filters[filter])).toList();
+    return ListView(children: [
+      const Top('الغرف الصوتية', 'مساحات المجتمع والتواصل'),
+      Container(
+        margin: const EdgeInsets.fromLTRB(15, 0, 15, 14),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF38234F), Color(0xFF171321)]), borderRadius: BorderRadius.circular(17), border: Border.all(color: gold.withValues(alpha: .25))),
+        child: Row(children: [
+          const Icon(Icons.forum_rounded, color: gold, size: 28),
+          const SizedBox(width: 10),
+          const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('مساحتك في المجتمع', style: TextStyle(color: gold, fontWeight: FontWeight.bold, fontSize: 13)),
+            SizedBox(height: 4),
+            Text('تصفح الغرف واختر المكان المناسب لك', style: TextStyle(color: muted, fontSize: 9)),
+          ])),
+          FilledButton(onPressed: () => ScaffoldMessenger.of(c).showSnackBar(const SnackBar(content: Text('إنشاء الغرفة — معاينة واجهة فقط'))), style: FilledButton.styleFrom(backgroundColor: violet, padding: const EdgeInsets.symmetric(horizontal: 12)), child: const Text('إنشاء', style: TextStyle(fontSize: 10))),
+        ]),
+      ),
+      SizedBox(height: 42, child: ListView.separated(
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        scrollDirection: Axis.horizontal,
+        itemCount: filters.length,
+        separatorBuilder: (_, __) => const SizedBox(width: 7),
+        itemBuilder: (_, i) => ChoiceChip(
+          label: Text(filters[i]),
+          selected: filter == i,
+          selectedColor: violet.withValues(alpha: .55),
+          backgroundColor: panel,
+          labelStyle: TextStyle(color: filter == i ? Colors.white : muted, fontSize: 10),
+          side: BorderSide(color: filter == i ? gold.withValues(alpha: .6) : Colors.white10),
+          onSelected: (_) => setState(() => filter = i),
+        ),
+      )),
+      const SizedBox(height: 14),
+      Padding(padding: const EdgeInsets.symmetric(horizontal: 17), child: Row(children: [
+        Expanded(child: Text(filter == 4 ? 'غرفي' : 'الغرف المتاحة', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14))),
+        Text(visible.length.toString() + ' غرف', style: const TextStyle(color: muted, fontSize: 10)),
+      ])),
+      const SizedBox(height: 8),
+      if (visible.isEmpty)
+        const Padding(padding: EdgeInsets.all(30), child: Center(child: Text('لا توجد غرف في هذا التصنيف حالياً', style: TextStyle(color: muted, fontSize: 11))))
+      else
+        ...visible.map((r) => RoomRow(r.$1, r.$2, r.$3)),
+      const Padding(padding: EdgeInsets.all(18), child: Text('بيانات الغرف تجريبية. إنشاء الغرف والانضمام الفعلي يحتاجان ربط الخادم لاحقاً.', style: TextStyle(color: muted, fontSize: 10))),
+    ]);
+  }
+}
+
 class RoomRow extends StatelessWidget{
  final String title,path,sub;
  const RoomRow(this.title,this.path,this.sub,{super.key});
