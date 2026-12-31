@@ -11,7 +11,53 @@ class Heading extends StatelessWidget{final String a,b;const Heading(this.a,this
 class Cover extends StatelessWidget{final String title,path,tag;const Cover(this.title,this.path,this.tag,{super.key});@override Widget build(BuildContext c)=>Container(width:140,margin:const EdgeInsets.only(left:10),child:ClipRRect(borderRadius:BorderRadius.circular(16),child:Stack(fit:StackFit.expand,children:[Image.asset(path,fit:BoxFit.cover),const DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Colors.transparent,Color(0xE9000000)]))),Positioned(right:8,top:8,child:Text(tag,style:const TextStyle(color:gold,fontSize:9))),Positioned(right:9,bottom:9,child:Text(title,style:const TextStyle(fontWeight:FontWeight.bold)))])));}
 class BadgeTile extends StatelessWidget{final String path,label;const BadgeTile(this.path,this.label,{super.key});@override Widget build(BuildContext c)=>Container(height:95,decoration:BoxDecoration(color:panel,borderRadius:BorderRadius.circular(14),border:Border.all(color:gold.withValues(alpha: .2))),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[Image.asset(path,height:55,width:55,fit:BoxFit.contain),Text(label,style:const TextStyle(color:gold,fontSize:10))]));}
 class Rooms extends StatelessWidget{const Rooms({super.key});@override Widget build(BuildContext c)=>ListView(children:[const Top('الغرف الصوتية','مساحات المجتمع والتواصل'),const RoomRow('ليلة عربية','assets/rooms/covers/lantern.png','دردشة عامة • أجواء عربية'),const RoomRow('جلسة قهوة','assets/rooms/covers/coffee.png','تعارف وحديث'),const RoomRow('منصة الموسيقى','assets/rooms/covers/mic_stage.png','موسيقى وفنون'),const RoomRow('عالم الياقوت','assets/rooms/covers/sapphire.png','غرفة مميزة'),const Padding(padding:EdgeInsets.all(18),child:Text('الواجهات مستعادة بصرياً. تشغيل الصوت والانضمام المباشر يحتاجان إعادة ربط خدمة الخادم.',style:TextStyle(color:muted,fontSize:11)))]);}
-class RoomRow extends StatelessWidget{final String title,path,sub;const RoomRow(this.title,this.path,this.sub,{super.key});@override Widget build(BuildContext c)=>Container(margin:const EdgeInsets.fromLTRB(15,4,15,7),padding:const EdgeInsets.all(9),decoration:BoxDecoration(color:panel,borderRadius:BorderRadius.circular(15)),child:Row(children:[ClipRRect(borderRadius:BorderRadius.circular(11),child:Image.asset(path,width:68,height:68,fit:BoxFit.cover)),const SizedBox(width:11),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontWeight:FontWeight.bold)),Text(sub,style:const TextStyle(color:muted,fontSize:10)),const Text('عرض الغرفة',style:TextStyle(color:gold,fontSize:10))])),const Icon(Icons.chevron_left,color:gold)]));}
+class RoomRow extends StatelessWidget{
+ final String title,path,sub;
+ const RoomRow(this.title,this.path,this.sub,{super.key});
+ @override Widget build(BuildContext c)=>InkWell(onTap:()=>Navigator.of(c).push(MaterialPageRoute(builder:(_)=>RoomPreview(title:title,path:path,subtitle:sub))),borderRadius:BorderRadius.circular(15),child:Container(margin:const EdgeInsets.fromLTRB(15,4,15,7),padding:const EdgeInsets.all(9),decoration:BoxDecoration(color:panel,borderRadius:BorderRadius.circular(15)),child:Row(children:[ClipRRect(borderRadius:BorderRadius.circular(11),child:Image.asset(path,width:68,height:68,fit:BoxFit.cover)),const SizedBox(width:11),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontWeight:FontWeight.bold)),Text(sub,style:const TextStyle(color:muted,fontSize:10)),const Text('عرض الغرفة',style:TextStyle(color:gold,fontSize:10))])),const Icon(Icons.chevron_left,color:gold)])));
+}
+class RoomPreview extends StatelessWidget{
+ final String title,path,subtitle;
+ const RoomPreview({super.key,required this.title,required this.path,required this.subtitle});
+ void notice(BuildContext c,String s)=>ScaffoldMessenger.of(c).showSnackBar(SnackBar(content:Text('$s • معاينة فقط'),behavior:SnackBarBehavior.floating,backgroundColor:const Color(0xFF302044)));
+ @override Widget build(BuildContext c)=>Directionality(textDirection:TextDirection.rtl,child:Scaffold(backgroundColor:bg,body:Stack(children:[
+  Positioned.fill(child:Image.asset(path,fit:BoxFit.cover,opacity:const AlwaysStoppedAnimation(.22))),
+  Positioned.fill(child:Container(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xDD090711),Color(0xCC090711),Color(0xFF090711)])))),
+  SafeArea(child:Column(children:[
+   Padding(padding:const EdgeInsets.fromLTRB(15,7,15,10),child:Row(children:[IconButton(onPressed:()=>Navigator.pop(c),icon:const Icon(Icons.arrow_forward_ios,color:Colors.white70,size:18)),Expanded(child:Column(children:[Text(title,style:const TextStyle(fontSize:17,fontWeight:FontWeight.bold,color:gold)),Text('ID: 880039 • غرفة عامة',style:const TextStyle(color:muted,fontSize:10))])),IconButton(onPressed:()=>notice(c,'المزيد من خيارات الغرفة'),icon:const Icon(Icons.more_horiz,color:gold))])),
+   Container(margin:const EdgeInsets.symmetric(horizontal:16),padding:const EdgeInsets.symmetric(horizontal:13,vertical:10),decoration:BoxDecoration(color:const Color(0xFF171321).withValues(alpha:.88),borderRadius:BorderRadius.circular(14),border:Border.all(color:gold.withValues(alpha:.3))),child:Row(children:[const Icon(Icons.campaign_rounded,color:gold),const SizedBox(width:9),Expanded(child:Text(subtitle,style:const TextStyle(fontSize:11))),const Icon(Icons.edit_outlined,color:muted,size:17)])),
+   const SizedBox(height:17),
+   const Row(mainAxisAlignment:MainAxisAlignment.center,children:[Icon(Icons.local_fire_department,color:gold,size:18),SizedBox(width:5),Text('غرفة مميزة • أجواء المجتمع',style:TextStyle(color:gold,fontSize:11,fontWeight:FontWeight.bold))]),
+   const SizedBox(height:18),
+   Expanded(child:Padding(padding:const EdgeInsets.symmetric(horizontal:17),child:GridView.count(crossAxisCount:4,mainAxisSpacing:16,crossAxisSpacing:10,childAspectRatio:.76,children:List.generate(8,(i)=>_RoomSeat(index:i,occupied:i==0||i==2||i==5))))),
+   Container(margin:const EdgeInsets.fromLTRB(14,5,14,12),padding:const EdgeInsets.symmetric(vertical:13,horizontal:10),decoration:BoxDecoration(color:const Color(0xF0181421),borderRadius:BorderRadius.circular(20),border:Border.all(color:violet.withValues(alpha:.35))),child:Row(mainAxisAlignment:MainAxisAlignment.spaceAround,children:[
+    _RoomTool(icon:Icons.mic_off_rounded,label:'المايك',onTap:()=>notice(c,'المايك')),
+    _RoomTool(icon:Icons.card_giftcard_rounded,label:'الهدايا',onTap:()=>notice(c,'الهدايا')),
+    _RoomTool(icon:Icons.emoji_events_rounded,label:'الترتيب',onTap:()=>notice(c,'الترتيب')),
+    _RoomTool(icon:Icons.chat_bubble_outline_rounded,label:'الدردشة',onTap:()=>notice(c,'الدردشة')),
+    _RoomTool(icon:Icons.settings_rounded,label:'إعدادات',onTap:()=>notice(c,'الإعدادات')),
+   ])),
+  ])),
+ ])));
+}
+class _RoomSeat extends StatelessWidget{
+ final int index;final bool occupied;
+ const _RoomSeat({required this.index,required this.occupied});
+ @override Widget build(BuildContext c)=>Column(children:[
+  Stack(alignment:Alignment.center,children:[
+   Container(width:62,height:62,decoration:BoxDecoration(shape:BoxShape.circle,gradient:LinearGradient(colors:occupied?[const Color(0xFF7A55A8),const Color(0xFF281B3D)]:[const Color(0xFF252231),const Color(0xFF15131D)]),border:Border.all(color:occupied?gold.withValues(alpha:.8):Colors.white24,width:1.5),boxShadow:occupied?[BoxShadow(color:violet.withValues(alpha:.3),blurRadius:12)]:[])),
+   Icon(occupied?Icons.person_rounded:Icons.add_rounded,color:occupied?Colors.white:muted,size:occupied?29:25),
+   if(occupied)Positioned(bottom:-2,right:-4,child:Container(width:20,height:20,decoration:const BoxDecoration(color:Color(0xFF182D4B),shape:BoxShape.circle),child:const Icon(Icons.mic_off,size:12,color:Colors.white70))),
+  ]),
+  const SizedBox(height:6),
+  Text(occupied?'عضو '+(index+1).toString():'مقعد فارغ',maxLines:1,style:const TextStyle(color:Colors.white70,fontSize:9),overflow:TextOverflow.ellipsis),
+ ]);
+}
+class _RoomTool extends StatelessWidget{
+ final IconData icon;final String label;final VoidCallback onTap;
+ const _RoomTool({required this.icon,required this.label,required this.onTap});
+ @override Widget build(BuildContext c)=>InkWell(onTap:onTap,borderRadius:BorderRadius.circular(12),child:Column(mainAxisSize:MainAxisSize.min,children:[Container(width:42,height:42,decoration:BoxDecoration(color:const Color(0xFF292238),borderRadius:BorderRadius.circular(13)),child:Icon(icon,color:gold,size:21)),const SizedBox(height:5),Text(label,style:const TextStyle(color:muted,fontSize:9))]));
+}
 class Discover extends StatelessWidget{const Discover({super.key});@override Widget build(BuildContext c)=>ListView(children:[const Top('اكتشف','رتبك وشاراتك وعالم المجتمع'),Padding(padding:const EdgeInsets.all(15),child:ClipRRect(borderRadius:BorderRadius.circular(18),child:Image.asset('assets/backgrounds/honor-royal-curtains-v1.png',height:160,fit:BoxFit.cover))),const Heading('شارات VIP','مستويات التميز'),GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:4,children:List.generate(12,(i)=>Image.asset('assets/identity/vip-badges157/vip-${i+1}.webp',fit:BoxFit.contain,errorBuilder:(_,__,___)=>const Icon(Icons.workspace_premium,color:gold)))),const Heading('مستويات الشرف','شارات التقدير'),GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:5,children:List.generate(5,(i)=>Image.asset('assets/identity/rank-badges171/honor-${i+1}.webp')))]);}
 class Messages extends StatelessWidget{const Messages({super.key});@override Widget build(BuildContext c)=>ListView(children:[const Top('الرسائل','محادثات المجتمع'),const SizedBox(height:15),const RoomRow('رسائل النادي','assets/empty/social_empty.png','مساحة المحادثات'),const Padding(padding:EdgeInsets.all(20),child:Text('واجهة الرسائل قيد إعادة البناء. سجل المحادثات الأصلي غير موجود داخل ملف APK.',style:TextStyle(color:muted,fontSize:11)))]);}
 class Profile extends StatelessWidget{
