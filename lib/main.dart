@@ -50,7 +50,7 @@ class Home extends StatelessWidget {
       TextButton(onPressed: () => openDiscover(c), child: const Text('عرض الكل', style: TextStyle(color: gold, fontSize: 10))),
     ])),
     Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: Row(children: [
-      Expanded(child: InkWell(onTap: () => openDiscover(c), child: const BadgeTile('assets/identity/rank-badges171/vip-1.webp', 'VIP'))),
+      Expanded(child: InkWell(onTap: () => openDiscover(c), child: const BadgeTile('assets/identity/vip-badges157/vip-1.webp', 'VIP'))),
       const SizedBox(width: 8),
       Expanded(child: InkWell(onTap: () => openDiscover(c), child: const BadgeTile('assets/identity/rank-badges171/honor-1.webp', 'الشرف'))),
       const SizedBox(width: 8),
