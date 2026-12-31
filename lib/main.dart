@@ -80,7 +80,8 @@ class Heading extends StatelessWidget{final String a,b;const Heading(this.a,this
 class Cover extends StatelessWidget{final String title,path,tag;const Cover(this.title,this.path,this.tag,{super.key});@override Widget build(BuildContext c)=>Container(width:140,margin:const EdgeInsets.only(left:10),child:ClipRRect(borderRadius:BorderRadius.circular(16),child:Stack(fit:StackFit.expand,children:[Image.asset(path,fit:BoxFit.cover),const DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Colors.transparent,Color(0xE9000000)]))),Positioned(right:8,top:8,child:Text(tag,style:const TextStyle(color:gold,fontSize:9))),Positioned(right:9,bottom:9,child:Text(title,style:const TextStyle(fontWeight:FontWeight.bold)))])));}
 class BadgeTile extends StatelessWidget{final String path,label;const BadgeTile(this.path,this.label,{super.key});@override Widget build(BuildContext c)=>Container(height:95,decoration:BoxDecoration(color:panel,borderRadius:BorderRadius.circular(14),border:Border.all(color:gold.withValues(alpha: .2))),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[Image.asset(path,height:55,width:55,fit:BoxFit.contain),Text(label,style:const TextStyle(color:gold,fontSize:10))]));}
 class Rooms extends StatefulWidget {
-  const Rooms({super.key});
+  final String? initialFilter;
+  const Rooms({super.key, this.initialFilter});
   @override
   State<Rooms> createState() => _RoomsState();
 }
@@ -88,6 +89,16 @@ class Rooms extends StatefulWidget {
 class _RoomsState extends State<Rooms> {
   int filter = 0;
   final filters = const ['الكل', 'دردشة', 'تعارف', 'موسيقى', 'غرفي'];
+
+  @override
+  void initState() {
+    super.initState();
+    final requested = widget.initialFilter;
+    if (requested != null) {
+      final index = filters.indexOf(requested);
+      if (index >= 0) filter = index;
+    }
+  }
   final rooms = const [
     ('ليلة عربية', 'assets/rooms/covers/lantern.png', 'دردشة عامة • أجواء عربية', 'دردشة', true),
     ('جلسة قهوة', 'assets/rooms/covers/coffee.png', 'تعارف وحديث', 'تعارف', true),
